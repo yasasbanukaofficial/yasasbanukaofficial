@@ -55,11 +55,13 @@ const tiles = [
   { key: "packages", href: `https://www.npmjs.com/~${p.npmUser}`, alt: "Published packages", draw: C.packages(s) },
   ...(s.recentRepos?.length ? [
     { key: "h-shipped", href: `https://github.com/${p.handle}?tab=repositories&sort=updated`, alt: "Recently shipped", draw: C.header("Recently shipped", "latest pushes · public repos", "shipped") },
-    ...s.recentRepos.map((r) => ({ key: `repo-${slug(r.name)}`, group: "shipped", slot: "third", href: r.url, alt: r.name, draw: C.repo(r) })),
+    // Fixed slots with stable keys/links: the cards change daily (in the gist) but README.md doesn't,
+    // so the refresh never has to commit here.
+    ...s.recentRepos.slice(0, 6).map((r, i) => ({ key: `repo-${i + 1}`, group: "shipped", slot: "third", href: `https://github.com/${p.handle}?tab=repositories&sort=updated`, alt: `Recently shipped repository ${i + 1}`, draw: C.repo(r) })),
   ] : []),
   ...(s.posts?.length ? [
     { key: "h-writing", href: `https://medium.com/@${p.medium}`, alt: "Latest writing", draw: C.header("Latest writing", `medium.com/@${p.medium}`, "writing") },
-    ...s.posts.map((po) => ({ key: `post-${slug(po.title)}`, group: "writing", slot: "half", href: po.url, alt: po.title, draw: C.post(po) })),
+    ...s.posts.slice(0, 4).map((po, i) => ({ key: `post-${i + 1}`, group: "writing", slot: "half", href: `https://medium.com/@${p.medium}`, alt: `Latest Medium post ${i + 1}`, draw: C.post(po) })),
   ] : []),
   { key: "stack", alt: `Tech stack: ${p.stack.flatMap((g) => g.icons).join(", ")}`, draw: C.stack(p.stack, icons) },
   { key: "footer", href: p.footer.cta[0].url, alt: `${p.footer.line1} ${p.footer.line2}`, draw: () => L.footer(p) },

@@ -1,8 +1,8 @@
 name: Refresh profile cards
 
 # Cards and live stats are published to a secret gist every day, so this repo is NOT pushed to
-# (and doesn't jump to the top of the repo list). README.md is committed only when its text
-# changes: a new repo in "Recently shipped", a new Medium post, or an edit to profile/.
+# (and doesn't jump to the top of the repo list). README.md only references fixed card names, so
+# its text never changes on a scheduled run; it is committed only after you edit profile/ and push.
 
 on:
   schedule:
