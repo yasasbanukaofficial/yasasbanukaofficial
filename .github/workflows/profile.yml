@@ -1,5 +1,9 @@
 name: Refresh profile cards
 
+# Cards and live stats are published to a secret gist every day, so this repo is NOT pushed to
+# (and doesn't jump to the top of the repo list). README.md is committed only when its text
+# changes: a new repo in "Recently shipped", a new Medium post, or an edit to profile/.
+
 on:
   schedule:
     - cron: "17 2 * * *" # daily, 07:47 Sri Lanka time
@@ -19,12 +23,13 @@ concurrency:
   group: profile-cards
   cancel-in-progress: true
 
+env:
+  GIST_ID: d2131d83100d430f34c69e2e10113101
+  GIST_OWNER: yasasbanukaofficial
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: profile
     steps:
       - uses: actions/checkout@v4
 
@@ -35,19 +40,35 @@ jobs:
           cache-dependency-path: profile/package-lock.json
 
       - run: npm ci
+        working-directory: profile
+
+      # Last good snapshot lives in the gist; any source that fails today falls back to it.
+      - name: Restore previous snapshot
+        run: curl -sfL "https://gist.githubusercontent.com/${GIST_OWNER}/${GIST_ID}/raw/stats.json" -o profile/data/stats.json || true
 
       - name: Fetch live data and render cards
+        working-directory: profile
         run: node src/index.mjs
         env:
-          # Optional: a classic PAT (read:user, repo) in PROFILE_TOKEN also counts private contributions.
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Commit if changed
-        working-directory: .
+      - name: Publish cards to the gist
+        env:
+          TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          git clone -q "https://${GIST_OWNER}:${TOKEN}@gist.github.com/${GIST_ID}.git" gist
+          find gist -maxdepth 1 -type f \( -name '*.svg' -o -name 'stats.json' \) -delete
+          cp profile/dist/cards/*.svg profile/data/stats.json gist/
+          cd gist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -q -m "refresh cards"; git push -q origin HEAD; }
+
+      - name: Commit README only if its text changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md profile/data/stats.json profile/dist profile/assets/icons/skill
-          git diff --cached --quiet || git commit -m "chore(profile): refresh cards [skip ci]"
-          git push
+          git add README.md profile/assets/icons/skill
+          git diff --cached --quiet || { git commit -m "chore(profile): update README links [skip ci]"; git push; }

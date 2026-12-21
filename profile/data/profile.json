@@ -335,5 +335,6 @@
   },
   "languageExclude": [
     "claude-code"
-  ]
+  ],
+  "cardsBase": "https://gist.githubusercontent.com/yasasbanukaofficial/d2131d83100d430f34c69e2e10113101/raw"
 }

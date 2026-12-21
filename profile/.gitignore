@@ -1,1 +1,4 @@
 node_modules/
+# generated: published to the profile-cards gist by the workflow
+dist/
+data/stats.json

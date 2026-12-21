@@ -18,6 +18,7 @@ const OUT = join(ROOT, "dist", "cards");
 const SNAP = join(ROOT, "data", "stats.json");
 const BUDGET = 150 * 1024;
 const OFFLINE = process.argv.includes("--offline");
+// --local writes a README that points at dist/cards (for previewing before cards are published).
 
 const p = JSON.parse(readFileSync(join(ROOT, "data", "profile.json"), "utf8"));
 const prev = existsSync(SNAP) ? JSON.parse(readFileSync(SNAP, "utf8")) : null;
@@ -38,12 +39,12 @@ const icons = await loadStackIcons([...new Set(p.stack.flatMap((g) => g.icons))]
 // Tile registry, in README order. `group` is what the template places; `draw(theme)` returns a card spec.
 const tiles = [
   { key: "hero", href: p.website, alt: `${p.name}, ${p.headline}`, draw: () => L.hero(p) },
-  { key: "stars", href: `https://github.com/${p.handle}?tab=repositories&sort=stargazers`, alt: `${s.stars} stars earned across ${s.publicRepos} public repos`, draw: C.stars(p, s) },
-  { key: "stats", group: "numbers", slot: "half", href: `https://github.com/${p.handle}`, alt: `${s.allTime.contributions} contributions all time`, draw: () => L.stats(s) },
-  { key: "activity", group: "numbers", slot: "half", href: `https://github.com/${p.handle}`, alt: `${s.streak.longest}-day longest streak`, draw: () => L.activity(s) },
-  { key: "languages", href: `https://github.com/${p.handle}?tab=repositories`, alt: `Top language: ${s.languages[0]?.name}`, draw: () => L.languages(s) },
+  { key: "stars", href: `https://github.com/${p.handle}?tab=repositories&sort=stargazers`, alt: "GitHub stars earned", draw: C.stars(p, s) },
+  { key: "stats", group: "numbers", slot: "half", href: `https://github.com/${p.handle}`, alt: "GitHub contribution stats", draw: () => L.stats(s) },
+  { key: "activity", group: "numbers", slot: "half", href: `https://github.com/${p.handle}`, alt: "Contribution streak and activity", draw: () => L.activity(s) },
+  { key: "languages", href: `https://github.com/${p.handle}?tab=repositories`, alt: "Top languages", draw: () => L.languages(s) },
   { key: "years", group: "history", slot: "half", href: `https://github.com/${p.handle}`, alt: "Contributions per year", draw: () => L.years(s) },
-  { key: "oss", group: "history", slot: "half", href: `https://github.com/pulls?q=is%3Apr+author%3A${p.handle}+is%3Apublic`, alt: `${s.pullRequests.merged} pull requests merged`, draw: () => L.oss(s) },
+  { key: "oss", group: "history", slot: "half", href: `https://github.com/pulls?q=is%3Apr+author%3A${p.handle}+is%3Apublic`, alt: "Open source pull requests", draw: () => L.oss(s) },
   { key: "lab", alt: `${p.lab.title} ${p.lab.subtitle}`, draw: () => L.lab(p) },
   { key: "now", href: `https://github.com/${p.handle}?tab=repositories&sort=updated`, alt: "What I'm doing now", draw: C.now(p, s) },
   { key: "experience", group: "career", slot: "half", href: "https://www.linkedin.com/in/yasasbanukagunasena/details/experience/", alt: `Experience: ${p.experience[0].role} at ${p.experience[0].company}`, draw: C.experience(p, s) },
@@ -88,8 +89,10 @@ for (const f of readdirSync(OUT)) if (!written.has(f)) rmSync(join(OUT, f)); // 
 // because GitHub lays them out inline and a space would break rows that sum to 100%.
 const attr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const pct = (slot) => `${+((SLOT[slot] / SLOT.full) * 100).toFixed(2)}%`;
+// Cards are served from a secret gist (p.cardsBase) so the daily refresh never pushes to this repo.
+const base = process.argv.includes("--local") || !p.cardsBase ? "profile/dist/cards" : p.cardsBase;
 const html = (tile) => {
-  const base = "profile/dist/cards", w = pct(tile.slot), alt = attr(tile.alt);
+  const w = pct(tile.slot), alt = attr(tile.alt);
   const img = tile.themed
     ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${base}/${tile.key}-dark.svg"><img src="${base}/${tile.key}-light.svg" width="${w}" alt="${alt}"></picture>`
     : `<img src="${base}/${tile.key}.svg" width="${w}" alt="${alt}">`;

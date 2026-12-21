@@ -34,3 +34,8 @@ node src/index.mjs --offline                        # render from data/stats.jso
 - **Icons**: skillicons.dev where available (cached in `assets/icons/skill/`), otherwise a matching
   tile drawn from Simple Icons (CC0).
 - Each SVG must stay under 150 KB, and stale cards are deleted automatically.
+- **Hosting**: cards and `data/stats.json` are published to a secret gist (`cardsBase` in
+  `profile.json`), not committed here, so the daily refresh doesn't bump this repo to the top of
+  the repo list. README.md is only committed when its text changes. Use `--local` to write a
+  README that points at `dist/cards/` for local previews. The workflow's `PROFILE_TOKEN` needs the
+  `repo`, `read:user` and `gist` scopes.
