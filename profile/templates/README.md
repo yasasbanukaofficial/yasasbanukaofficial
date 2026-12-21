@@ -1,6 +1,6 @@
 <div align="center"><!-- tiles: hero --></div>
 
-<div align="center"><!-- tiles: stars --><!-- tiles: lab --><!-- tiles: pillars --><!-- tiles: h-projects --><!-- tiles: projects --><!-- tiles: now --><!-- tiles: numbers --><!-- tiles: languages --><!-- tiles: history --><!-- tiles: career --><!-- tiles: packages --><!-- tiles: h-shipped --><!-- tiles: shipped --><!-- tiles: h-writing --><!-- tiles: writing --><!-- tiles: stack --><!-- tiles: h-connect --><!-- tiles: socials --></div>
+<div align="center"><!-- tiles: stars --><!-- tiles: lab --><!-- tiles: pillars --><!-- tiles: h-projects --><!-- tiles: projects --><!-- tiles: now --><!-- tiles: numbers --><!-- tiles: languages --><!-- tiles: history --><!-- tiles: career --><!-- tiles: packages --><!-- tiles: h-shipped --><!-- tiles: shipped --><!-- tiles: h-writing --><!-- tiles: writing --><!-- tiles: stack --></div>
 
 <details>
 <summary><b>More GitHub stats</b></summary>

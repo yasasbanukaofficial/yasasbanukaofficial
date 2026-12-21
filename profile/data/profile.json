@@ -173,56 +173,6 @@
       ]
     }
   ],
-  "socials": [
-    {
-      "id": "portfolio",
-      "label": "Portfolio",
-      "handle": "See my work",
-      "url": "https://yasasbanuka.vercel.app"
-    },
-    {
-      "id": "linkedin",
-      "label": "LinkedIn",
-      "handle": "Let's connect",
-      "url": "https://www.linkedin.com/in/yasasbanukagunasena/"
-    },
-    {
-      "id": "github",
-      "label": "GitHub",
-      "handle": "Code & repos",
-      "url": "https://github.com/yasasbanukaofficial"
-    },
-    {
-      "id": "medium",
-      "label": "Medium",
-      "handle": "@banuofficial",
-      "url": "https://medium.com/@banuofficial"
-    },
-    {
-      "id": "stackoverflow",
-      "label": "Stack Overflow",
-      "handle": "Q&A and answers",
-      "url": "https://stackoverflow.com/users/32994392/yasas-banuka-guansena"
-    },
-    {
-      "id": "x",
-      "label": "X",
-      "handle": "@ybanukaofficial",
-      "url": "https://x.com/ybanukaofficial"
-    },
-    {
-      "id": "threads",
-      "label": "Threads",
-      "handle": "@yixbee",
-      "url": "https://www.threads.com/@yixbee"
-    },
-    {
-      "id": "email",
-      "label": "Email",
-      "handle": "Say hello",
-      "url": "mailto:yasasbanukagunasena@gmail.com"
-    }
-  ],
   "footer": {
     "line1": "Let's build AI",
     "line2": "that actually ships.",
@@ -235,6 +185,11 @@
         "primary": true
       },
       {
+        "id": "cv",
+        "label": "Download CV",
+        "url": "https://yasasbanuka.vercel.app/Yasas_Banuka_Gunasena_CV_Intern.pdf"
+      },
+      {
         "id": "portfolio",
         "label": "Portfolio",
         "url": "https://yasasbanuka.vercel.app"
@@ -245,9 +200,24 @@
         "url": "https://www.linkedin.com/in/yasasbanukagunasena/"
       },
       {
-        "id": "cv",
-        "label": "Download CV",
-        "url": "https://yasasbanuka.vercel.app/Yasas_Banuka_Gunasena_CV_Intern.pdf"
+        "id": "github",
+        "label": "GitHub",
+        "url": "https://github.com/yasasbanukaofficial"
+      },
+      {
+        "id": "medium",
+        "label": "Medium",
+        "url": "https://medium.com/@banuofficial"
+      },
+      {
+        "id": "stackoverflow",
+        "label": "Stack Overflow",
+        "url": "https://stackoverflow.com/users/32994392/yasas-banuka-guansena"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "url": "https://x.com/ybanukaofficial"
       }
     ]
   },

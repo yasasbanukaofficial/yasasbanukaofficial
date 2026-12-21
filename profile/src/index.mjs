@@ -62,10 +62,12 @@ const tiles = [
     ...s.posts.map((po) => ({ key: `post-${slug(po.title)}`, group: "writing", slot: "half", href: po.url, alt: po.title, draw: C.post(po) })),
   ] : []),
   { key: "stack", alt: `Tech stack: ${p.stack.flatMap((g) => g.icons).join(", ")}`, draw: C.stack(p.stack, icons) },
-  { key: "h-connect", alt: "Connect", draw: C.header("Connect", "say hi anywhere", "connect") },
-  ...p.socials.map((so) => ({ key: `social-${so.id}`, group: "socials", slot: "quarter", href: so.url, alt: so.label, draw: C.social(so) })),
   { key: "footer", href: p.footer.cta[0].url, alt: `${p.footer.line1} ${p.footer.line2}`, draw: () => L.footer(p) },
-  ...p.footer.cta.map((c) => ({ key: `cta-${c.id}`, group: "cta", slot: p.footer.cta.length === 4 ? "quarter" : "third", href: c.url, alt: c.label, draw: () => L.cta(c, p.footer.cta.length === 4 ? "quarter" : "third") })),
+  // One closing set of link buttons under the footer (4 per row, or 3 if the count divides by 3).
+  ...p.footer.cta.map((c) => {
+    const slot = p.footer.cta.length % 4 === 0 ? "quarter" : "third";
+    return { key: `cta-${c.id}`, group: "cta", slot, href: c.url, alt: c.label, draw: () => L.cta(c, slot) };
+  }),
 ];
 
 mkdirSync(OUT, { recursive: true });

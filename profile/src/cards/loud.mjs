@@ -321,7 +321,8 @@ export function cta(c, slot) {
   const w = W[slot], h = 60, fill = c.primary ? PAL.coral : PAL.ink, fg = c.primary ? PAL.ink : PAL.paper;
   const I = 18, A = 30, aI = (h - A) / 2;
   let b = enter(ctaIcon(c.id, I, I, 24, fg), "pp");
-  b += enter(text(I + 24 + 12, 36.5, truncate(c.label, "display", 16, w - (I + 36) - (A + aI + 10)), { f: "display", size: 16, fill: fg }));
+  const room = w - (I + 36) - (A + aI + 10), size = fit(c.label, "display", 16, room, 13);
+  b += enter(text(I + 24 + 12, 31 + size * 0.36, truncate(c.label, "display", size, room), { f: "display", size, fill: fg }));
   b += enter(arrow(w - aI - A, aI, { fill: c.primary ? PAL.ink : PAL.coral, color: c.primary ? PAL.coral : PAL.ink, s: A }), "pp");
   return { w, h, body: b, bg: fill, r: h / 2, title: c.label };
 }
