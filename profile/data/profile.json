@@ -1,0 +1,339 @@
+{
+  "name": "Yasas Banuka Gunasena",
+  "display": [
+    "Yasas Banuka",
+    "Gunasena."
+  ],
+  "handle": "yasasbanukaofficial",
+  "headline": "AI Engineer · LLMs · DevOps",
+  "tagline": "I fine-tune LLMs, build RAG and agent systems, and automate the pipelines that ship them.",
+  "heroRole": "SE Intern @ PayMedia · Fintech backend",
+  "availability": "Open to collaborate",
+  "location": "Colombo, Sri Lanka",
+  "website": "https://yasasbanuka.vercel.app",
+  "email": "yasasbanukagunasena@gmail.com",
+  "cv": "https://yasasbanuka.vercel.app/Yasas_Banuka_Gunasena_CV_Intern.pdf",
+  "medium": "banuofficial",
+  "npmUser": "yasasbanukaofficial",
+  "pypi": [
+    "ninjacli"
+  ],
+  "maven": [
+    {
+      "name": "mini-model-mapper",
+      "version": "Java 21+",
+      "description": "Zero-dep DTO mapper",
+      "url": "https://central.sonatype.com/artifact/io.github.yasasbanukaofficial/mini-model-mapper"
+    }
+  ],
+  "hideFromShipped": [
+    "^ITS\\d+",
+    "^files$",
+    "-lrn$",
+    "^learning-",
+    "^paymedia",
+    "^python-lrn$",
+    "^credit-risk-",
+    "^naurish"
+  ],
+  "now": {
+    "focus": "QLoRA fine-tuning open LLMs and wiring AI into real products",
+    "approach": "Plan first: specs, context docs and agent workflows before code"
+  },
+  "pillars": [
+    {
+      "group": "ai",
+      "kicker": "01 · Build AI",
+      "title": "Train & fine-tune models",
+      "points": [
+        "QLoRA fine-tuning of open LLMs",
+        "PEFT + TRL, tracked in W&B",
+        "ML & deep learning from scratch"
+      ],
+      "tools": "PyTorch · HF · PEFT · TRL"
+    },
+    {
+      "group": "int",
+      "kicker": "02 · Integrate AI",
+      "title": "AI inside real products",
+      "points": [
+        "RAG with grounded, sourced answers",
+        "Multi-agent systems that act",
+        "LLMs wired into APIs, CLIs & apps"
+      ],
+      "tools": "LangChain · Ollama · FastAPI"
+    },
+    {
+      "group": "ops",
+      "kicker": "03 · DevOps",
+      "title": "Ship it, run it, watch it",
+      "points": [
+        "Containers with Docker & Compose",
+        "CI/CD on GitHub Actions & Azure",
+        "Linux, monitoring & automation"
+      ],
+      "tools": "Docker · Actions · Grafana"
+    }
+  ],
+  "projects": [
+    {
+      "repo": "arcaive",
+      "name": "arcaive",
+      "description": "Multi-agent AI swarm for job discovery, skill vectors and auto-applying."
+    },
+    {
+      "repo": "generic-rag-pipeline",
+      "name": "RAG Pipeline",
+      "description": "Docling ingestion, Chroma embeddings and LangChain for grounded answers."
+    },
+    {
+      "repo": "ninja-cli",
+      "name": "Ninja CLI",
+      "description": "LLM terminal assistant that turns plain English into shell commands.",
+      "url": "https://pypi.org/project/ninjacli/",
+      "badge": "PyPI"
+    },
+    {
+      "repo": "next-token-gen-model",
+      "name": "Next-Token Gen",
+      "description": "A language model trained from scratch in TensorFlow to generate text."
+    },
+    {
+      "repo": "uber-fare-prediction",
+      "name": "Uber Fare Prediction",
+      "description": "Regression models for ride fares, evaluated with R² and RMSE."
+    },
+    {
+      "repo": "api-incident-intelligence",
+      "name": "API Incident AI",
+      "description": "ML on API logs: engineered features and classifiers flag anomalous requests."
+    },
+    {
+      "repo": "agent-team-skills",
+      "name": "Agent Team Skills",
+      "description": "Multi-agent engineering workflows with worktrees and quality gates."
+    },
+    {
+      "repo": "curo",
+      "name": "Curo",
+      "description": "Secrets management across platforms, without leaking or sharing them.",
+      "url": "https://curo.besuon.com/",
+      "badge": "Live"
+    },
+    {
+      "repo": "kadolk-backend-microservice",
+      "name": "Kadolk",
+      "description": "Spring Cloud microservices with discovery, an API gateway and Docker."
+    }
+  ],
+  "stack": [
+    {
+      "title": "Build AI",
+      "group": "ai",
+      "icons": [
+        "pytorch",
+        "huggingface",
+        "wandb",
+        "tensorflow",
+        "sklearn",
+        "python",
+        "pandas",
+        "numpy",
+        "jupyter"
+      ]
+    },
+    {
+      "title": "Integrate AI",
+      "group": "int",
+      "icons": [
+        "langchain",
+        "ollama",
+        "fastapi",
+        "nodejs",
+        "ts",
+        "java",
+        "spring",
+        "postgres",
+        "mongodb",
+        "redis"
+      ]
+    },
+    {
+      "title": "DevOps",
+      "group": "ops",
+      "icons": [
+        "docker",
+        "githubactions",
+        "azure",
+        "linux",
+        "prometheus",
+        "grafana",
+        "n8n",
+        "git"
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "handle": "See my work",
+      "url": "https://yasasbanuka.vercel.app"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "Let's connect",
+      "url": "https://www.linkedin.com/in/yasasbanukagunasena/"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "Code & repos",
+      "url": "https://github.com/yasasbanukaofficial"
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "handle": "@banuofficial",
+      "url": "https://medium.com/@banuofficial"
+    },
+    {
+      "id": "stackoverflow",
+      "label": "Stack Overflow",
+      "handle": "Q&A and answers",
+      "url": "https://stackoverflow.com/users/32994392/yasas-banuka-guansena"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "handle": "@ybanukaofficial",
+      "url": "https://x.com/ybanukaofficial"
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "handle": "@yixbee",
+      "url": "https://www.threads.com/@yixbee"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "handle": "Say hello",
+      "url": "mailto:yasasbanukagunasena@gmail.com"
+    }
+  ],
+  "footer": {
+    "line1": "Let's build AI",
+    "line2": "that actually ships.",
+    "sub": "Fine-tuning, AI integration and the DevOps that keeps it running.",
+    "cta": [
+      {
+        "id": "email",
+        "label": "Email me",
+        "url": "mailto:yasasbanukagunasena@gmail.com",
+        "primary": true
+      },
+      {
+        "id": "portfolio",
+        "label": "Portfolio",
+        "url": "https://yasasbanuka.vercel.app"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/yasasbanukagunasena/"
+      },
+      {
+        "id": "cv",
+        "label": "Download CV",
+        "url": "https://yasasbanuka.vercel.app/Yasas_Banuka_Gunasena_CV_Intern.pdf"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Software Engineer Intern",
+      "company": "PayMedia (Pvt) Ltd · Fintech",
+      "period": "Dec 2026 — Now",
+      "points": [
+        "Backend services for DirectPay, PayMedia's digital payments platform",
+        "Auth, account and payment microservices in a team codebase"
+      ]
+    },
+    {
+      "role": "Independent builder",
+      "company": "Open source & products",
+      "period": "2024 — Now",
+      "points": [
+        "6 packages on npm, PyPI and Maven Central",
+        "Shipped Curo, a secrets manager with CI/CD on Azure"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Institute of Software Engineering",
+      "program": "Graduate Diploma in Software Engineering · IJSE",
+      "period": "2024 — Now"
+    },
+    {
+      "school": "High School",
+      "program": "Engineering Technology stream",
+      "period": "2010 — 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "3rd place, Semester Final Project",
+      "meta": "IJSE · 2025"
+    },
+    {
+      "title": "Java (Basic) certified",
+      "meta": "HackerRank · 2026"
+    },
+    {
+      "title": "SQL certified",
+      "meta": "HackerRank · 2026"
+    },
+    {
+      "title": "JavaScript certified",
+      "meta": "HackerRank · 2026"
+    }
+  ],
+  "lab": {
+    "kicker": "Fine-tuning lab · QLoRA",
+    "title": "I fine-tune LLMs.",
+    "subtitle": "Llama 3.2 3B turned into a price-prediction specialist: 4-bit base model, LoRA adapters and supervised fine-tuning with TRL.",
+    "steps": [
+      {
+        "k": "Base",
+        "v": "Llama 3.2 3B",
+        "d": "Meta · causal LM"
+      },
+      {
+        "k": "Quantize",
+        "v": "4-bit NF4",
+        "d": "double quant"
+      },
+      {
+        "k": "Adapt",
+        "v": "LoRA r32 · α64",
+        "d": "attention q k v o"
+      },
+      {
+        "k": "Train",
+        "v": "TRL SFT",
+        "d": "AdamW · cosine LR"
+      },
+      {
+        "k": "Ship",
+        "v": "HF Hub",
+        "d": "W&B tracked"
+      }
+    ]
+  },
+  "languageExclude": [
+    "claude-code"
+  ]
+}

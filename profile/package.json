@@ -1,0 +1,15 @@
+{
+  "name": "profile-cards",
+  "private": true,
+  "type": "module",
+  "description": "Generates the animated SVG cards and README for github.com/yasasbanukaofficial",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "generate": "node src/index.mjs",
+    "offline": "node src/index.mjs --offline"
+  },
+  "dependencies": {
+    "opentype.js": "1.3.4",
+    "subset-font": "2.4.0"
+  }
+}

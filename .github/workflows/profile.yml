@@ -1,0 +1,53 @@
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # daily, 07:47 Sri Lanka time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/src/**"
+      - "profile/data/profile.json"
+      - "profile/templates/**"
+      - "profile/assets/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: profile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: profile/package-lock.json
+
+      - run: npm ci
+
+      - name: Fetch live data and render cards
+        run: node src/index.mjs
+        env:
+          # Optional: a classic PAT (read:user, repo) in PROFILE_TOKEN also counts private contributions.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit if changed
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile/data/stats.json profile/dist profile/assets/icons/skill
+          git diff --cached --quiet || git commit -m "chore(profile): refresh cards [skip ci]"
+          git push
